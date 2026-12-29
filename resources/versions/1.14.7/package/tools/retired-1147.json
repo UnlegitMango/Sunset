@@ -1,0 +1,26 @@
+{
+ "version": "1.14.7",
+ "made": "2026-11-30",
+ "note": "Release paks Dauntless Forever shipped for 1.14.7 that the two combined paks replace. Clean-up moves a file out of Archon\\Content\\Paks only when its name AND its sha256 are both listed here. Anything else is left alone.",
+ "current": [
+  { "name": "zzzzzzzzzzzzzzzz_YForever1147_P.pak", "sha256": "D7E822FCFC7B895A8E4F18A18EF37BB17D2668EA2ABBFBC467F6646755A15573" },
+  { "name": "zzzzzzzzzzzzzzzz_YCommunity1147_P.pak", "sha256": "70B3A662E6F108A5484F6AAAF0AD661C862D2C3BA47E703BF5C2944BD5CEAD43" }
+ ],
+ "retired": [
+  { "name": "zzzz_Mega1147_HuntPass_P.pak", "sha256": "7D64B5DCFB133FD19FBB54142D1C0F2713C954721A9D01B981BF9A4B3C91B7B1" },
+  { "name": "zzzz_Mega1147_Middleman_P.pak", "sha256": "60966CBC3BC8CCCD4922D0515DF631F12C93E993F51B30665B6224E944404E8A" },
+  { "name": "zzzz_Mega1147_Middleman_P.pak", "sha256": "1CEAF8363951F8F3733A2E87D2AB71C7F00ED5428775CF56BADB19536A4C33CC" },
+  { "name": "zzzzzzzz_Equipment1147_P.pak", "sha256": "9A2B3AF97304AE8CDD49BFC605A2E2C34657B0707A02076A0EFB6F62C7C80E65" },
+  { "name": "zzzzzzzzzzzzzzzz_HammerReload1147_P.pak", "sha256": "F8A1449FD2C70FE915B455BEAF4428AE128D0C163AAF9A2E66554C62B2451E34" },
+  { "name": "zzzzzzzzzzzzzzzz_ItemExpiry1147_P.pak", "sha256": "C71F64758B7B70DC523DA66FCEC47319B330CC8D72E425AC94265FF4C15C029D" },
+  { "name": "zzzzzzzzzzzzzzzz_QuestDialogueFallback1147_P.pak", "sha256": "ECB2D6960527073B8EDC9932BD9562A3DC78E1C4EAD8945A178AA85AC3C34A44" },
+  { "name": "zzzzzzzzzzzzzzzz_QuestDialogueFallback1147_P.pak", "sha256": "6F12AA1B3856D2A485851A4857150DCC072B2461128F862E3C351B796E33A00E" },
+  { "name": "zzzzzzzzzzzzzzzz_EventStore1147_P.pak", "sha256": "AF8C9C2B0618E57F2A84CE492B4337883FAEE775178CB31893708CF156DE0DED" },
+  { "name": "zzzzzzzzzzzzzzzz_EventStore1147_P.pak", "sha256": "D0E4659D1E8FDDC024EDC00144A82640FF220DF422CDF0DE1DE413F4325608BA" },
+  { "name": "zzzzzzzzzzzzzzzz_EventStore1147_P.pak", "sha256": "EBA0D4A925FA04603C69C3C7C3E93CF1A13A45BEAB8DF42F504E5558496269AF" },
+  { "name": "zzzzzzzzzzzzzzzz_RamsStore1147_P.pak", "sha256": "0AD4AE2278F13FA5C27BCE4A1B2090DBC1957D2FE26D1B45A9CD5C2C6B2C97AB" },
+  { "name": "zzzzzzzzzzzzzzzz_RamsStore1147_P.pak", "sha256": "A95D6F6DD5ED30D17E2A08E66BE79ED5356505EE06B8C927BC26F4DDC617A86F" },
+  { "name": "zzzzzzzzzzzzzzzz_Stylist1147_P.pak", "sha256": "52ACB03CF433551E014797322DC4295311A238B84BAF26CA8DBE90EF55EDC9E3" },
+  { "name": "zzzzzzzzzzzzzzzz_OopsAllCharrogg1147_P.pak", "sha256": "5C4753D577C615158EFA14E504052CDDE6A46E2289A7DCF134929AB0C8AFB2F5" }
+ ]
+}

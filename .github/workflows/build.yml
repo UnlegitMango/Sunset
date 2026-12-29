@@ -1,0 +1,61 @@
+name: Build Sunset
+# In the private repository every push to a claude/ branch builds an installer to try (Artifacts at the bottom of the
+# run). In the public one (RELEASES) a push to main also publishes it, once per version number in package.json, and every
+# installed Sunset updates itself from there.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["src/**", "resources/**", "build/**", "test/**", "tools/**", "package*.json", ".github/workflows/build.yml"]
+permissions:
+  contents: write
+env:
+  RELEASES: flynnkuhlmann-cmyk/Sunset
+jobs:
+  build:
+    if: github.repository == 'flynnkuhlmann-cmyk/Sunset' || github.ref_name != 'main'   # main holds what was already built on its branch
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+        shell: cmd   # from PowerShell 7, Windows PowerShell (tools/fetch-node.ps1) cannot find its own commands
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      - name: Start the built app
+        run: |
+          $env:DL_DATA_DIR = "$env:RUNNER_TEMP\sunset"
+          $p = Start-Process dist\win-unpacked\Sunset.exe -PassThru
+          Start-Sleep 20
+          Get-Content "$env:DL_DATA_DIR\launcher.log"
+          if ($p.HasExited) { throw "Sunset closed by itself" }
+          if (-not (Select-String -Path "$env:DL_DATA_DIR\launcher.log" -Pattern 'Sunset, Sol \d' -Quiet)) { throw "Sunset did not start" }
+          if (Select-String -Path "$env:DL_DATA_DIR\launcher.log" -Pattern 'did not start' -Quiet) { throw "Sunset did not start" }
+          Stop-Process -Id $p.Id -Force
+          foreach ($f in 'dist\latest.yml', 'dist\win-unpacked\resources\app-update.yml') { Get-Content $f -ErrorAction Stop }
+      - name: Start a real download with the built app
+        run: |
+          $out = "$env:RUNNER_TEMP\check.txt"; $env:ELECTRON_RUN_AS_NODE = '1'
+          $p = Start-Process dist\win-unpacked\Sunset.exe -ArgumentList 'tools\check-build.js', $out, "$env:RUNNER_TEMP\check" -PassThru -Wait
+          Get-Content $out
+          if ($p.ExitCode) { throw "The built app cannot download the game" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sunset
+          path: dist/*.exe
+          if-no-files-found: error
+      - name: Publish the update
+        if: github.repository == env.RELEASES && github.ref_name == 'main'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          $v = 'v' + (node -p "require('./package.json').version")
+          $sol = node -p "require('./src/sunset/sol').sol(require('./package.json').version)"
+          $have = @(gh release list --limit 200 --json tagName --jq '.[].tagName')
+          if ($LASTEXITCODE) { throw "The releases could not be read." }
+          if ($have -contains $v) { "$sol is already published."; exit 0 }
+          $files = @(Get-ChildItem dist\*.exe, dist\*.blockmap, dist\latest.yml | ForEach-Object FullName)
+          gh release create $v @files --target $env:GITHUB_SHA --title $sol --notes "Sunset installs this by itself. New here? Download the setup file. Built on Dauntless Forever by Addison2k; AGPL-3.0, the source is below."
+          if ($LASTEXITCODE) { throw "The release was not published." }

@@ -1,0 +1,142 @@
+<!doctype html>
+<!--
+  Sunset - a launcher for Dauntless
+  Copyright (C) 2026 the Sunset authors. Licence: AGPL-3.0-only.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Sunset</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="scene" id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160d1f"/><stop offset=".34" stop-color="#43162f"/><stop offset=".66" stop-color="#9c2b34"/><stop offset=".88" stop-color="#e2622f"/><stop offset="1" stop-color="#f79a48"/></linearGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff7a3c"/></linearGradient>
+    <radialGradient id="glow"><stop offset=".25" stop-color="#ffb35c" stop-opacity=".6"/><stop offset=".55" stop-color="#ff7a3c" stop-opacity=".22"/><stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f2b35"/><stop offset=".22" stop-color="#4a1830"/><stop offset="1" stop-color="#140b1b"/></linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1429"/><stop offset="1" stop-color="#6d2231"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#160d1f" stop-opacity=".75"/><stop offset=".6" stop-color="#160d1f" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v480H0z"/>
+  <g fill="#ffe3c2"><circle cx="70" cy="96" r="1.4"/><circle cx="212" cy="38" r="1.1"/><circle cx="388" cy="84" r="1.5"/><circle cx="520" cy="30" r="1.1"/><circle cx="646" cy="72" r="1.3"/><circle cx="742" cy="24" r="1.5"/><circle cx="1130" cy="92" r="1.4"/><circle cx="1084" cy="18" r="1"/></g>
+  <g class="sun"><circle cx="820" cy="330" r="330" fill="url(#glow)"/><circle cx="820" cy="330" r="118" fill="url(#disc)"/></g>
+  <g class="clouds"><path fill="#c4413a" d="M560 262c70-12 120-4 170-14 60-10 130 0 190 6-60 10-110 4-170 12-70 8-120 4-190-4z"/><path fill="#7d2434" d="M820 214c90-10 150-2 210-10 60-6 110 2 170 0v18c-70 2-120-6-190 2-70 6-120 0-190-10z"/><path fill="#ef7c3b" d="M640 372c60-8 110 0 160-6 80-8 150 2 230 2-70 12-150 6-220 12-60 4-120 0-170-8z"/><path fill="#5a1a31" d="M0 196c80-8 140 4 210-4 70-6 130 0 180 8-80 12-140 4-200 12-70 8-130 2-190 4z"/></g>
+  <path fill="#a8343a" d="M0 432c60-20 90-44 140-46 40 0 60 24 104 22 60-4 80-42 130-40 44 2 62 40 110 46 60 6 100-16 150-12 70 6 100 22 160 22 70 0 110-32 170-34 60 0 90 26 140 24 40-2 60-14 96-16v88H0z"/>
+  <path fill="#6f2033" d="M0 458c50-8 80-30 120-30 50 0 70 26 130 26 70 0 110-14 170-10 80 4 130 18 220 18 100 0 160-4 240-4 80-2 120-26 180-26 60 0 90 16 140 14v40H0z"/>
+  <path fill="url(#sea)" d="M0 470h1200v330H0z"/>
+  <g class="shine" fill="#ffab5a"><path d="M716 474h208c-60 7-150 7-208 0z"/><path d="M740 488h176c-54 6-126 6-176 0z"/><path d="M700 503h136c-40 6-100 6-136 0z"/><path d="M786 519h132c-40 6-96 6-132 0z"/><path d="M752 537h110c-32 6-80 6-110 0z"/><path d="M800 557h84c-24 6-60 6-84 0z"/></g>
+  <g class="isles">
+    <path fill="url(#rock)" d="M930 214c30-10 54-8 78-22 20-12 36-10 54 2 26 14 60 8 92 20-18 14-40 12-52 30-14 20-14 46-32 72-10-14-10-30-22-40-10 12-8 30-18 44-14-26-10-52-34-68-20-14-46-16-66-38z"/>
+    <path fill="#ff9a50" d="M930 214c30-10 54-8 78-22 4-2 7-4 10-5-6 10-16 18-30 22-20 6-40 4-58 5z"/>
+    <path fill="#2a0f22" d="M1034 190l-9 0 6 -12 -3 0 6 -22 6 22 -3 0 6 12zM1050 190l-12 0 8 -17 -4 0 8 -29 8 29 -4 0 8 17zM1070 197l-8 0 5 -11 -3 0 5 -19 5 19 -3 0 5 11zM1112 206l-6 0 4 -9 -2 0 4 -15 4 15 -2 0 4 9z"/>
+    <path fill="#4a182d" d="M596 306c20-8 36-6 52-14 16-8 30 0 44 6 14 4 28 2 40 10-12 10-26 10-34 24-8 14-10 28-20 42-10-14-10-28-24-38-16-12-40-12-58-30z"/>
+    <path fill="#ff8a48" d="M692 298c14 4 28 2 40 10-14 2-28-1-40-10z"/>
+    <path fill="#2a0f22" d="M652 293l-6 0 4 -9 -2 0 4 -15 4 15 -2 0 4 9zM666 293l-8 0 5 -12 -3 0 6 -20 6 20 -3 0 5 12z"/>
+    <path fill="#5a1b30" d="M1096 372c14-6 28-4 40-10 14-6 26 4 44 8-10 8-18 8-24 20-6 10-6 18-14 28-8-12-8-20-18-28-8-8-20-8-28-18z"/>
+  </g>
+  <path fill="none" stroke="#2a0f22" stroke-width="3" stroke-linecap="round" d="M560 214q8-8 14 0q6-8 14 0M596 234q6-6 11 0q5-6 11 0M540 242q5-5 9 0q4-5 9 0"/>
+  <path fill="#1d0e22" d="M0 560c70-34 130-30 190-12 70 20 110 52 190 62 110 14 200-8 320 10 130 20 210-26 310-40 70-10 130-2 190-20v240H0z"/>
+  <path fill="#1d0e22" d="M30 560l-18 0 12 -25 -6 0 13 -45 13 45 -6 0 12 25zM66 552l-25 0 16 -35 -9 0 17 -61 17 61 -9 0 16 35zM108 548l-17 0 11 -23 -6 0 12 -41 12 41 -6 0 11 23zM150 550l-21 0 14 -30 -7 0 15 -52 15 52 -7 0 14 30zM200 560l-14 0 9 -19 -5 0 9 -33 9 33 -5 0 9 19zM1096 578l-16 0 10 -22 -5 0 11 -38 11 38 -5 0 10 22zM1134 574l-23 0 15 -32 -8 0 16 -56 16 56 -8 0 15 32zM1172 572l-17 0 11 -24 -6 0 12 -42 12 42 -6 0 11 24z"/>
+  <path fill="url(#shade)" d="M0 0h1200v800H0z"/>
+</svg>
+
+<header>
+  <strong class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ff9a4a" d="M5 18a11 11 0 0 1 22 0z"/><path fill="#ff9a4a" d="M3 21h26v2.4H3zM8 25.6h16V28H8z"/></svg>Sunset</strong>
+  <span class="sol" id="sol"></span>
+  <span class="space"></span>
+  <button class="main" id="update" hidden></button>
+  <button class="quiet" id="open-name" hidden></button>
+  <button class="quiet" id="open-tools">Tools</button>
+  <button class="quiet" id="open-credits">Credits</button>
+</header>
+
+<main>
+  <section class="headline">
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+    <p class="notice" id="notice" role="status" hidden></p>
+  </section>
+
+  <section class="deck" id="deck-name" hidden>
+    <form class="panel wide" id="name-form">
+      <h2>What is your Slayer called?</h2>
+      <p>Friends see this name in the game. 3 to 16 letters, numbers or _.</p>
+      <div class="row"><input id="name" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Slayer name"><button class="main">Save name</button></div>
+    </form>
+  </section>
+
+  <section class="deck" id="deck-get" hidden>
+    <div class="panel wide">
+      <h2 id="get-title"></h2>
+      <p id="get-text"></p>
+      <div class="row"><button class="main" id="get"></button><button id="pick-game">Copy the game I already have</button></div>
+      <p class="small" id="get-where">Goes to <span id="root"></span>. <button class="link" id="pick-root">Change folder</button></p>
+    </div>
+  </section>
+
+  <section class="deck panel three" id="deck-play" hidden>
+    <div class="col">
+      <h2>Solo</h2>
+      <p>Just you. Everything runs on this PC, and it works without internet.</p>
+      <button class="main push" id="solo">Play solo</button>
+    </div>
+    <div class="col">
+      <h2>Host</h2>
+      <p id="host-text">Play with your own Slayer and let friends into your world.</p>
+      <label class="push" id="host-where">Friends reach you through<select id="address"></select></label>
+      <button id="host">Host for friends</button>
+    </div>
+    <form class="col" id="join-form">
+      <h2>Join</h2>
+      <p>Bring your Slayer into a friend's world. What you earn comes home with you.</p>
+      <label class="push">Join code<input id="code" autocomplete="off" spellcheck="false" placeholder="Paste it here"></label>
+      <button>Join friend</button>
+    </form>
+  </section>
+
+  <section class="deck" id="deck-job" hidden>
+    <div class="panel wide">
+      <div class="jobline"><h2 id="job-text"></h2><button id="stop">Stop</button></div>
+      <p id="job-detail"></p>
+      <progress id="bar" max="100" hidden></progress>
+      <div id="codes" hidden>
+        <p id="codes-text"></p>
+        <div class="code"><code id="host-code"></code><button id="copy">Copy</button></div>
+      </div>
+    </div>
+  </section>
+
+  <details id="log-box"><summary>Details</summary><pre id="log" tabindex="0"></pre></details>
+</main>
+
+<dialog id="tools" aria-labelledby="tools-title">
+  <h2 id="tools-title">Tools</h2>
+  <ul class="tools">
+    <li><button data-tool="slayer">Bring my Slayer</button><span>Copies your 1.14.7 Slayer from Dauntless Forever. That one stays.</span></li>
+    <li><button data-tool="check">Check the game files</button><span>Finds damaged or missing files and downloads only those.</span></li>
+    <li><button data-tool="setup">Set up again</button><span>Use this when the game says a file is missing.</span></li>
+    <li><button data-tool="files">Put back the server files</button><span>For when an antivirus removed something. Your Slayer is kept.</span></li>
+    <li><button data-tool="defender">Allow in Windows Defender</button><span>Stops it from deleting the game server.</span></li>
+    <li><button data-tool="cleanup">Close anything left running</button><span>Fixes "already running" and ports in use.</span></li>
+    <li><button data-tool="saves">Open saves and logs</button><span>Your Slayer is in the data folder.</span></li>
+    <li><button data-tool="game">Open the game folder</button><span></span></li>
+    <li><button data-tool="uninstall">Take Sunset's files out of the game</button><span>The game and your Slayer stay.</span></li>
+  </ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<dialog id="credits" aria-labelledby="credits-title">
+  <h2 id="credits-title">Credits</h2>
+  <p class="thanks"><strong>Addison2k</strong> made this possible. Sunset runs on Addison2k's work from Dauntless Forever: the game server for 1.14.7, the set-up, and the code that downloads and starts the game.</p>
+  <p><button class="link" data-link="original">Dauntless Forever on GitHub</button></p>
+  <p>Also built on Undaunted by gwog and contributors, Dauntless Revived, KombatKing's 1.14.7 fixes, MinHook by Tsuda Kageyu, manifest by meszmate, and the Bricolage Grotesque font by Mathieu Triay.</p>
+  <p>Sunset is a separate project. It is not made or endorsed by Dauntless Forever or by the owners of Dauntless. It is free software under the AGPL-3.0, without warranty. <button class="link" data-link="source">Get the source code</button></p>
+  <p class="small"><span id="app-version"></span></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+</body>
+</html>

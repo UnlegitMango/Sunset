@@ -1,0 +1,13 @@
+{
+  "_about": "Creator codes (DF-CREATOR-1147). Read again whenever this file changes, no restart. A code is not case sensitive. items: stacked items added once per Slayer; a TITLE_ is never above 1. Set \"off\": true on a code to stop it. localFallback: true lets the local game (127.0.0.1) use a code when its token is not known; keep it false on any backend that serves more than one PC.",
+  "localFallback": true,
+  "codes": {
+    "infinite": {
+      "slug": "INFINITE",
+      "items": [
+        { "catalogId": "TITLE_DF_INFINITE_FOREVER", "quantity": 1 },
+        { "catalogId": "CURRENCY_NOTES", "quantity": 500000 }
+      ]
+    }
+  }
+}

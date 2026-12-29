@@ -1,0 +1,2 @@
+# files are shipped byte for byte, also when Windows builds them
+* -text
